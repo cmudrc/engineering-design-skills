@@ -6,6 +6,8 @@
 - Intended production system and temporary differences:
 - Lot boundary, operators, materials, tooling, and route:
 - Readiness criteria, sources, and decision status:
+- Intended demand / takt and measured process boundary:
+- Supplier, material, measurement-system, and temporary-workaround status:
 
 ## Preparation and evidence
 
@@ -28,6 +30,9 @@
 
 ## Readiness and continuation
 
+- Product conformance readiness and evidence:
+- Process repeatability readiness and evidence:
+- Output / capacity readiness and evidence:
 - Remaining process differences and unresolved holds:
 - Effect on quality, staffing, flow, and required output:
 - Recommended next step and evidence required:

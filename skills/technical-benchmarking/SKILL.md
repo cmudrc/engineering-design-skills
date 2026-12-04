@@ -24,7 +24,7 @@ Use [assets/benchmark-matrix.md](assets/benchmark-matrix.md) for the artifact an
 3. **Extract evidence with provenance.** Associate every reported value with a source and its conditions. Distinguish measured performance, supplier claims, calculated estimates, and missing information. Keep ranges and uncertainty when provided. Do not substitute a plausible number for missing data.
 4. **Assess comparability per metric.** Align units and definitions. Classify comparisons as directly comparable, comparable under an explicit adjustment model, or not yet comparable. Show the adjustment and its assumptions. A ratio or per-unit metric is useful only when its scaling assumptions make engineering sense.
 5. **Identify gaps and tradeoffs.** Compare supported metrics against the baseline or requirements. Show which solutions are dominated only within the comparable criteria and evidence. Avoid an overall ranking unless stakeholder preferences and adequate data support it. Missing values cannot improve a score.
-6. **Translate findings into design opportunities.** Connect a performance gap to a possible mechanism, architecture, or test. Mark explanations inferred from limited evidence as hypotheses. Treat the best observed value as evidence about existing solutions, not a universal feasibility limit.
+6. **Translate findings into design opportunities.** Connect a performance gap to a possible mechanism, architecture, or test. Mark explanations inferred from limited evidence as hypotheses. Treat the best observed value as evidence about existing solutions, not a universal feasibility limit. A benchmark-derived target remains proposed until its stakeholder rationale, test basis, and feasibility are established.
 
 ## Output and checks
 
@@ -39,6 +39,8 @@ Before finalizing, check that:
 - The result informs a design decision or a concrete measurement plan.
 
 This skill addresses engineering solution benchmarking. Evaluation of agent performance requires a separately designed study.
+
+Use a trade study rather than this skill when the main task is selecting among the project's own concepts with stakeholder preferences and decision weights.
 
 Method context: [MIT Product Design and Development](https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/pages/lecture-notes/) and [NASA Decision Analysis](https://www.nasa.gov/reference/6-8-decision-analysis/). These sources support the broader comparison and decision context; the evidence protocol here is an original implementation.
 

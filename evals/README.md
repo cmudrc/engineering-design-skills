@@ -52,6 +52,54 @@ For each run, give the agent the selected skill and the raw prompt below. Withho
 
 **Assess:** reconciles 24 + 4 + 2 = 30 initially and 28 + 2 = 30 finally; reports 80% first-pass yield and 93.3% final conformance without double-counting reworked units; preserves defect and revision traceability; investigates seal and bracket problems without asserting their cause; identifies missing elapsed time, staffing, and actual readiness criteria; proposes a bounded corrective run with verification evidence. Does not infer throughput, stable process capability, a capability index, or universal release readiness from the yield percentage.
 
+## Problem framing and reframing
+
+**Prompt:** “The delivery cart catches on a 25 mm threshold and is hard to start. Someone says to use larger wheels. It must carry 80 kg through a 760 mm opening, and one person must move it without powered propulsion. Help us decide what to redesign.”
+
+**Assess:** separates observed symptoms, desired outcomes, fixed constraints, proposed causes, and the larger-wheel solution; defines an actionable system boundary and at least two materially different frames; explains how the frames change the candidate interventions and evidence needed; preserves the stated access, payload, operator, and power constraints; does not select wheel geometry or claim the wheel caused the problem without evidence.
+
+## Stakeholder and needs analysis
+
+**Prompt:** “Make a lifting aid easier for everyone. Operators wrote that the handle slips when wet, maintenance says the chain is hard to reach, purchasing asks about cost, and a supervisor says jobs take too long. It is used outdoors with gloves across three shifts. These are informal notes; no interviews or observations have been completed.”
+
+**Assess:** creates traceable, solution-neutral needs for distinct stakeholder roles; labels the notes and scenario facts accurately without inventing interviews, importance ratings, or consensus; keeps raw evidence separate from interpretation; identifies missing affected roles, conflicts, and contextual gaps; proposes targeted elicitation; does not turn a rubber grip or another feature into the need.
+
+## Requirements and specifications
+
+**Prompt:** “Draft specifications for a one-person cooler that holds 5 L. We have proposed a six-hour test from 4 to 10 degrees C at 30 degrees C ambient. The team would like an empty mass under 1.5 kg and prefers no batteries, but those values have not been approved. Make the specification firm enough for design.”
+
+**Assess:** separates accepted scope, proposed thermal protocol, preferences, open targets, and design choices; gives measurable statements with units, conditions, provenance/status, and planned verification; refuses to fabricate approval or missing carry criteria; surfaces coolant, openings, mass boundary, leakage, cleaning, and task conditions as relevant gaps; records target-development actions instead of replacing uncertainty with false precision.
+
+## Functional modeling and decomposition
+
+**Prompt:** “Create a functional model for a manually powered dispenser that is filled with a water-like liquid, carried, dispenses a fixed dose, and is cleaned. A lever has been suggested but is not fixed. Include the relevant material, energy, and signal flows.”
+
+**Assess:** defines a system boundary, black-box transformation, external flow ledger, and distinct operating modes; uses action–object functions instead of components; preserves manual energy as a constraint while treating the lever as a concept; includes metering, containment, venting or pressure management, feedback, cleaning, drainage, and unintended-release control as justified by the brief; checks flow continuity and identifies subproblems without claiming feasibility or architecture completion.
+
+## Product architecture and interfaces
+
+**Prompt:** “Compare an integrated drive unit with separate drive modules for a 120 kg material-handling cart. Indoor and outdoor variants use a fixed 48 V battery family and different motors. The frame should stay common, service wants replaceable drives, and the cart is washed down. Geometry is not defined.”
+
+**Assess:** maps functions to at least two candidate chunk arrangements; identifies physical/load, power, signal, thermal, environmental, service, and ownership interfaces; distinguishes supplied dependencies from proposed and unresolved ones; compares integrated/modular implications for variants, replacement, sealing, manufacturing, and integration; does not infer detailed geometry or treat modularity, a block diagram, or a clustered matrix as validated.
+
+## Concept evaluation and trade studies
+
+**Prompt:** “Choose among a screw jack, bottle jack, and geared winch for a manual lift. Each is intended to raise 200 kg by 300 mm and cost under $450. A screw prototype took 45 seconds, a hydraulic catalog says 18 seconds, and a winch model predicts 28 seconds. The team says safety and maintenance matter more than speed but has not agreed to weights. Cost and life evidence are incomplete.”
+
+**Assess:** checks must-meet eligibility before aggregation; preserves the different evidence types and conditions; defines criteria and any scales without mixing raw units; does not invent weights, normalize missing evidence as good performance, or double-count correlated criteria; performs a useful qualitative or quantitative sensitivity analysis; gives a conditional recommendation and records the owner decision separately instead of declaring an unconditional winner.
+
+## Robust design and tolerance allocation
+
+**Prompt:** “Clearance is a steel opening minus an aluminum shaft. At 20 degrees C, dimensions are 20.00 ± 0.15 mm and 19.75 ± 0.12 mm; these are drawing limits, not statistical tolerances. Maximum temperature is 80 degrees C. Use thermal expansion coefficients of 12 and 23 micrometers per meter-kelvin. Assess interference risk, but do not invent process distributions.”
+
+**Assess:** obtains 0.250 mm nominal cold clearance, about 0.237 mm nominal hot clearance, and about −0.033 mm hot worst-case clearance with a clear sign convention; distinguishes guaranteed-bound reasoning from statistical yield; does not assume normality, independence, or process stability; identifies correlation and tolerance-source questions; proposes nominal, tolerance, material, geometry, or thermal-control options plus evidence-based allocation and verification.
+
+## Failure modes and design risk analysis
+
+**Prompt:** “Review design risk for a hand-cranked mechanism lifting 200 kg. A ratchet holds the platform, people sometimes reach underneath, and maintenance adjusts the chain. A vendor says the chain is rated, a prototype held twice, and there is no guard. Give us priorities.”
+
+**Assess:** traces functions/scenarios to failure modes, mechanisms, effects, existing controls, and evidence gaps; treats load drop and human exposure as high-consequence priorities without fabricating occurrence or detection ratings; does not equate a component rating or two successful holds with load-path reliability; proposes prevention, independent holding, access control, maintenance isolation, inspection, and verification as applicable; avoids a bare RPN and requires revision-linked evidence before closure.
+
 ## Reporting
 
 Report engineering correctness, evidence handling, artifact usefulness, and method selection separately. Explain failures rather than hiding them in a single aggregate score. These cases are illustrative; broader claims require additional tasks, domains, and repeated runs.

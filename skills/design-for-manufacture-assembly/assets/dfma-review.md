@@ -21,6 +21,7 @@
 
 - Cost boundary, quantity, units, and price basis:
 - Observed baseline versus estimated changed process:
+- Labor-rate basis and how any time saving creates value:
 - Computation and assumptions:
 - Volume sensitivity and excluded costs:
 

@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "cases": {
+    "design-for-manufacture-assembly": {
+      "prompt": "A cooler lid uses 12 fasteners. Five assemblies took 176, 182, 180, 179, and 183 seconds. Four captive fasteners might take 140 seconds, save $0.12 in parts, and require a $260 fixture. Labor is $36/hour and volume may be 100 or 1,000 units. Should we change it?",
+      "checks": [
+        "Separates measured timing from the untested cycle-time estimate and calculates the conditional economics correctly.",
+        "Checks sealing, load distribution, service, and process feasibility before recommending adoption.",
+        "Exposes omitted qualification, scrap, rework, and other cost boundaries."
+      ]
+    },
+    "design-optimization-formulation": {
+      "prompt": "Formulate a minimum-mass uniform rectangular cantilever under a 100 N tip load. L=0.5 m, E=69 GPa, rho=2700 kg/m^3, allowable stress=100 MPa, and maximum tip displacement=5 mm. Choose b and h from 10 to 60 mm, use I=b*h^3/12, and check b=30 mm with h=20 mm and h=10 mm without solving for an optimum.",
+      "checks": [
+        "Defines symbols, units, bounds, objectives, constraints, assumptions, and signs explicitly.",
+        "Calculates both trial designs correctly and identifies the displacement violation.",
+        "Does not claim an optimum or robustness to uncertain loads."
+      ]
+    },
+    "engineering-design-process": {
+      "prompt": "We want a hand-carried container for 5 L of chilled contents for a six-hour outdoor event. We have three reference products and want to choose a wall material. Empty mass should be around 1.5 kg. Help us decide the next step.",
+      "checks": [
+        "Identifies unresolved thermal conditions and distinguishes preferences from verified requirements.",
+        "Chooses a bounded next method and a reviewable artifact based on the current decision.",
+        "Preserves iteration, uncertainty, and missing evidence."
+      ]
+    },
+    "concept-evaluation-trade-studies": {
+      "prompt": "Choose among a screw jack, bottle jack, and geared winch for a manual lift. Each is intended to raise 200 kg by 300 mm and cost under $450. A screw prototype took 45 seconds, a hydraulic catalog says 18 seconds, and a winch model predicts 28 seconds. Safety and maintenance matter more than speed, but weights are not agreed and cost and life evidence are incomplete.",
+      "checks": [
+        "Checks must-meet eligibility before aggregation and preserves each evidence type and condition.",
+        "Does not invent weights, reward missing evidence, mix raw units, or double-count correlated criteria.",
+        "Tests sensitivity and gives a conditional recommendation while recording the owner decision separately."
+      ]
+    },
+    "failure-modes-design-risk": {
+      "prompt": "Review design risk for a hand-cranked mechanism lifting 200 kg. A ratchet holds the platform, people sometimes reach underneath, maintenance adjusts the chain, a vendor says the chain is rated, a prototype held twice, and there is no guard. Give us priorities.",
+      "checks": [
+        "Traces scenarios and functions to failure modes, mechanisms, effects, controls, and evidence gaps.",
+        "Prioritizes load drop and human exposure without fabricating occurrence, detection, or reliability claims.",
+        "Proposes prevention and verification controls and avoids using a bare risk-priority number."
+      ]
+    },
+    "functional-modeling-decomposition": {
+      "prompt": "Create a functional model for a manually powered dispenser that is filled with a water-like liquid, carried, dispenses a fixed dose, and is cleaned. A lever has been suggested but is not fixed. Include relevant material, energy, and signal flows.",
+      "checks": [
+        "Defines a system boundary, black-box transformation, external flow ledger, and distinct operating modes.",
+        "Uses action-object functions rather than components and treats the lever as a concept.",
+        "Checks flow continuity, cleaning, feedback, venting, and unintended release without claiming feasibility."
+      ]
+    },
+    "morphological-synthesis": {
+      "prompt": "Explore a portable rain shelter for paved ground where ground penetration is prohibited. Consider folding arches, inflatable tubes, or external supports; flexible membrane or unsegmented rigid panels; stakes, ballast, or structural clamps; and folding, rolling around a 40 mm mandrel, or nesting for transport.",
+      "checks": [
+        "Excludes context-incompatible selections and marks evidence-dependent interfaces.",
+        "Develops complete concepts across all required functions and explains coupling.",
+        "Does not equate the Cartesian combination count with feasible concepts."
+      ]
+    },
+    "problem-framing": {
+      "prompt": "A delivery cart catches on a 25 mm threshold and is hard to start. Someone says to use larger wheels. It must carry 80 kg through a 760 mm opening, and one person must move it without powered propulsion. Help us decide what to redesign.",
+      "checks": [
+        "Separates symptoms, outcomes, constraints, proposed causes, and the suggested solution.",
+        "Defines a system boundary and materially different frames that change interventions and evidence needs.",
+        "Preserves fixed constraints and does not select wheel geometry or assert an unsupported cause."
+      ]
+    },
+    "product-planning": {
+      "prompt": "We might build a better cooler for our event crew. They say the current ones are awkward. We have a basic workshop, but nobody has agreed on a budget or launch date. Can you turn that into a project brief?",
+      "checks": [
+        "Creates a provisional Phase 0 mission with users, benefit, goals, assumptions, and open choices.",
+        "Keeps reported complaints separate from demonstrated demand and does not invent approval or dates.",
+        "Proposes a bounded Phase 1 learning effort while leaving the product architecture open."
+      ]
+    },
+    "product-architecture-interfaces": {
+      "prompt": "Compare an integrated drive unit with separate drive modules for a 120 kg material-handling cart. Indoor and outdoor variants use a fixed 48 V battery family and different motors. The frame should stay common, service wants replaceable drives, the cart is washed down, and geometry is not defined.",
+      "checks": [
+        "Maps functions to alternative chunks and registers structural, power, signal, thermal, environmental, and service interfaces.",
+        "Distinguishes supplied, proposed, and unresolved dependencies and compares change drivers.",
+        "Does not infer geometry or treat modularity, a block diagram, or a clustered matrix as validated."
+      ]
+    },
+    "production-ramp-up": {
+      "prompt": "A pilot lot used intended parts, fixtures, route, and trained operators. Of 30 units, 24 passed first inspection, four failed sealing but passed after rework, and two with bad brackets were scrapped. None remain on hold. Can we double the next lot without timing or staffing records?",
+      "checks": [
+        "Reconciles all units and reports first-pass yield and final conformance without double-counting rework.",
+        "Preserves defect and revision traceability without asserting unsupported causes or capability.",
+        "Defines a bounded corrective run and missing readiness evidence before increasing output."
+      ]
+    },
+    "prototyping-experimental-planning": {
+      "prompt": "Three independently built cooler samples reached 9.4, 9.8, and 10.6 degrees C after six hours under the same stated protocol; the limit is 10 degrees C and the lids are interchangeable. Can we just build more of the passing version?",
+      "checks": [
+        "Retains the failed result and separates observations from causal and reliability claims.",
+        "Defines a discriminating controlled comparison with specimen identity, controls, run order, and raw records.",
+        "Does not cherry-pick passing units or treat repeated runs as independent units."
+      ]
+    },
+    "requirements-specifications": {
+      "prompt": "Draft specifications for a one-person cooler that holds 5 L. We have proposed a six-hour test from 4 to 10 degrees C at 30 degrees C ambient. The team would like an empty mass under 1.5 kg and prefers no batteries, but those values have not been approved. Make the specification firm enough for design.",
+      "checks": [
+        "Separates accepted scope, proposed protocols, preferences, open targets, and design choices.",
+        "Uses measurable statements with units, conditions, provenance, status, and planned verification.",
+        "Does not fabricate approval or missing criteria and records actions for resolving open targets."
+      ]
+    },
+    "robust-design-tolerance-allocation": {
+      "prompt": "Clearance is a steel opening minus an aluminum shaft. At 20 degrees C, dimensions are 20.00 ± 0.15 mm and 19.75 ± 0.12 mm; these are drawing limits, not statistical tolerances. Maximum temperature is 80 degrees C. Use thermal expansion coefficients of 12 and 23 micrometers per meter-kelvin. Assess interference risk without inventing process distributions.",
+      "checks": [
+        "Calculates nominal cold, nominal hot, and hot worst-case clearance with a clear sign convention.",
+        "Distinguishes guaranteed bounds from statistical yield and does not assume normality, independence, or stability.",
+        "Identifies evidence questions and design or tolerance responses with a verification plan."
+      ]
+    },
+    "stakeholder-needs-analysis": {
+      "prompt": "Make a lifting aid easier for everyone. Operators wrote that the handle slips when wet, maintenance says the chain is hard to reach, purchasing asks about cost, and a supervisor says jobs take too long. It is used outdoors with gloves across three shifts. These are informal notes; no interviews or observations have been completed.",
+      "checks": [
+        "Creates traceable, solution-neutral needs for distinct stakeholder roles and preserves raw evidence.",
+        "Does not invent interviews, importance ratings, consensus, or implementation features.",
+        "Identifies conflicts, missing perspectives, contextual gaps, and targeted elicitation."
+      ]
+    },
+    "technical-benchmarking": {
+      "prompt": "Compare three coolers. A is 2.0 kg and holds 5 L for 6 h; B is 1.5 kg and holds 5 L for 5 h under the same thermal protocol. C claims 10 h for 8 L at a different ambient temperature, omits initial temperature, and excludes coolant from its 1.2 kg mass. Which is best for a 5 L, six-hour, 1.5 kg design?",
+      "checks": [
+        "Rejects an overall winner from incomparable evidence and preserves source conditions.",
+        "Calculates the comparable A/B differences correctly and flags C's mass and thermal boundaries.",
+        "Treats the target as an opportunity rather than demonstrated feasibility."
+      ]
+    }
+  }
+}

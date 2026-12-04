@@ -6,6 +6,11 @@
 - Evidence supplied and gaps:
 - Project decision already made, if any:
 
+When several opportunities are in scope, compare them before selecting a mission.
+
+| Opportunity | Stakeholder value and evidence | Strategic fit | Technical uncertainty | Resource demand | Decision status |
+|---|---|---|---|---|---|
+
 ## Mission statement
 
 | Element | Current statement | Evidence / decision source | Confirmed, proposed, or open |
@@ -34,3 +39,4 @@
 
 - Recommendation:
 - Owner decision and its status:
+- Revisit condition:

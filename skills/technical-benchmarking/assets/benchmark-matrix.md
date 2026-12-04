@@ -26,8 +26,8 @@ Use one row per solution and metric so that provenance and conditions remain att
 
 ## Findings and opportunities
 
-| Finding | Supporting evidence | Limits / uncertainty | Proposed target, hypothesis, or next test |
-|---|---|---|---|
+| Finding | Supporting evidence | Limits / uncertainty | Proposed target, hypothesis, or next test | Rationale / owner | Status |
+|---|---|---|---|---|---|
 
 ## Open questions
 

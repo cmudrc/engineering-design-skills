@@ -89,3 +89,4 @@ h1{font:400 58px/1.08 Georgia,"Times New Roman",serif;letter-spacing:-1.8px;marg
 .phase-membership>span{margin-right:4px}
 .phase-membership a{display:inline-block;min-width:24px;padding:1px 7px;border-radius:10px;color:var(--blue);background:#eaf0fd;text-decoration:none;text-align:center;font:10px/1.9 var(--mono)}
 @media(max-width:600px){.phase-grid{gap:27px 24px}.phase-block h2{font-size:15px}.phase-block li{font-size:11px}.process-link{gap:12px;font-size:14px;margin:27px 0}.process-link small{font-size:9px}.framework-note{line-height:1.7}.phase-membership{margin-top:10px}}
+@media(max-width:430px){.phase-grid{grid-template-columns:1fr}}

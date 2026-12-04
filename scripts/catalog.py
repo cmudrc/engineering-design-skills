@@ -9,26 +9,48 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/cmudrc/engineering-design-skills'
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def load_catalog():
-    data = json.loads((ROOT/'catalog.json').read_text())
+    data = json.loads((ROOT/'catalog.json').read_text(encoding='utf-8'))
     phases = data['phases']
-    assert [phase['id'] for phase in phases] == list(range(6)), 'The framework must contain phases 0–5'
-    assert [p['name'] for p in phases] == ['Planning','Concept Development','System-Level Design','Detail Design','Testing and Refinement','Production Ramp-Up'], 'Unexpected phase names'
+    require([phase['id'] for phase in phases] == list(range(6)), 'The framework must contain phases 0–5')
+    require(
+        [p['name'] for p in phases]
+        == ['Planning','Concept Development','System-Level Design','Detail Design','Testing and Refinement','Production Ramp-Up'],
+        'Unexpected phase names',
+    )
     slugs = set()
     for entry in data['skills']:
         slug = entry['slug']
-        assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug) and slug not in slugs, f'Invalid or duplicate skill: {slug}'
+        require(
+            isinstance(slug, str)
+            and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug)
+            and slug not in slugs,
+            f'Invalid or duplicate skill: {slug}',
+        )
         slugs.add(slug)
         membership = entry['phases']
-        assert membership and all(type(p) is int and 0 <= p <= 5 for p in membership), f'Invalid phase membership: {slug}'
-        assert membership == sorted(set(membership)), f'Unsorted or duplicate membership: {slug}'
-        assert entry['status'] in ('draft','planned'), f'Invalid status: {slug}'
+        require(
+            isinstance(membership, list)
+            and membership
+            and all(type(p) is int and 0 <= p <= 5 for p in membership),
+            f'Invalid phase membership: {slug}',
+        )
+        require(membership == sorted(set(membership)), f'Unsorted or duplicate membership: {slug}')
+        require(entry['status'] in ('draft','planned'), f'Invalid status: {slug}')
         if entry['status'] == 'draft':
-            assert (ROOT/'skills'/slug/'SKILL.md').is_file(), f'Missing draft skill: {slug}'
+            require((ROOT/'skills'/slug/'SKILL.md').is_file(), f'Missing draft skill: {slug}')
         else:
-            assert type(entry.get('issue')) is int and entry['issue'] > 0, f'Missing planned-skill issue: {slug}'
+            require(type(entry.get('issue')) is int and entry['issue'] > 0, f'Missing planned-skill issue: {slug}')
     drafts = {e['slug'] for e in data['skills'] if e['status'] == 'draft'}
-    assert drafts == {p.parent.name for p in (ROOT/'skills').glob('*/SKILL.md')}, 'Catalog and implemented skills differ'
+    require(
+        drafts == {p.parent.name for p in (ROOT/'skills').glob('*/SKILL.md')},
+        'Catalog and implemented skills differ',
+    )
     return data
 
 
@@ -54,9 +76,9 @@ if __name__ == '__main__':
     text = render_catalog(load_catalog())
     target = ROOT/'docs/skill-catalog.md'
     if '--check' in sys.argv:
-        if target.read_text() != text:
+        if target.read_text(encoding='utf-8') != text:
             raise SystemExit('Skill catalog docs are stale; run python3 scripts/catalog.py')
         print('Phase catalog and generated documentation agree.')
     else:
-        target.write_text(text)
+        target.write_text(text, encoding='utf-8')
         print('Updated docs/skill-catalog.md from catalog.json.')

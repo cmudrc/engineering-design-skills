@@ -4,7 +4,7 @@ An open library of agent skills for engineering design, maintained by the [Desig
 
 Engineering design involves choosing what problem to solve, generating alternatives, comparing evidence, and deciding what to learn next. This library packages those methods as reusable instructions with explicit inputs, engineering artifacts, and quality checks.
 
-**Status: draft library.** Eight skills cover phases 0–5 of Ulrich and Eppinger’s product-development process. The remaining methods are tracked as GitHub issues. The drafts include worked examples and structural checks; their effects on agent performance have not been evaluated.
+**Status: draft library.** Sixteen skills cover phases 0–5 of Ulrich and Eppinger’s product-development process. The remaining methods are tracked as GitHub issues. The drafts include worked examples and structural checks; their effects on agent performance have not been evaluated.
 
 **[Explore the demos on GitHub Pages](https://cmudrc.github.io/engineering-design-skills/)**. Each skill shows its complete example conversation in a scrollable chat window alongside the current instructions, output template, and worked example.
 
@@ -14,7 +14,7 @@ The library follows Ulrich and Eppinger’s six phases: **0 Planning, 1 Concept 
 
 `catalog.json` is the source of truth for phases, implemented skills, and planned methods. The [generated catalog](docs/skill-catalog.md) provides the complete mapping and attribution. The overall process skill spans all six phases, with method skills supporting planning, concept development, design, testing, and production ramp-up.
 
-## Starter skills
+## Implemented skills
 
 | Skill | Role | Output |
 |---|---|---|
@@ -23,7 +23,15 @@ The library follows Ulrich and Eppinger’s six phases: **0 Planning, 1 Concept 
 | [Morphological synthesis](skills/morphological-synthesis/SKILL.md) | Combine solution principles for required functions into coherent concepts. | Morphological chart, compatibility assessment, and concept descriptions. |
 | [Design optimization formulation](skills/design-optimization-formulation/SKILL.md) | Translate an engineering decision into an explicit optimization problem. | Variables, objectives, constraints, models, assumptions, and formulation checks. |
 | [Product planning](skills/product-planning/SKILL.md) | Define the development mission and the next learning effort in Phase 0. | Mission statement, priorities, resource assumptions, and Phase 1 handoff. |
+| [Problem framing and reframing](skills/problem-framing/SKILL.md) | Develop alternative problem boundaries before committing to a solution. | Working frame, objective hierarchy, alternative frames, and evidence needs. |
+| [Stakeholder and needs analysis](skills/stakeholder-needs-analysis/SKILL.md) | Turn stakeholder evidence into traceable, solution-neutral needs. | Stakeholder map, scenarios, needs hierarchy, conflicts, and research gaps. |
+| [Requirements and specifications](skills/requirements-specifications/SKILL.md) | Translate accepted needs into measurable, verifiable requirements. | Requirements register, provenance, verification logic, and open targets. |
+| [Functional modeling and decomposition](skills/functional-modeling-decomposition/SKILL.md) | Represent required transformations and flows before choosing components. | Boundary, flow ledger, functional structure, and design subproblems. |
+| [Product architecture and interfaces](skills/product-architecture-interfaces/SKILL.md) | Allocate functions to chunks and define important dependencies. | Function–chunk map, interface register, architecture tradeoffs, and checks. |
+| [Concept evaluation and trade studies](skills/concept-evaluation-trade-studies/SKILL.md) | Compare project alternatives using explicit evidence and preferences. | Evaluation model, comparative evidence, sensitivity, and decision rationale. |
 | [Design for manufacture and assembly](skills/design-for-manufacture-assembly/SKILL.md) | Improve fabrication and assembly while preserving product function in Phases 2–5. | Operations review, comparative cost estimate, tradeoffs, and validation plan. |
+| [Robust design and tolerance allocation](skills/robust-design-tolerance-allocation/SKILL.md) | Evaluate performance across noise and manufacturing variation. | Variation model, sensitivity, tolerance allocation, and verification plan. |
+| [Failure modes and design risk analysis](skills/failure-modes-design-risk/SKILL.md) | Trace failure mechanisms, consequences, controls, and mitigations. | Design-risk register, priorities, actions, owners, and closure evidence. |
 | [Prototyping and experimental planning](skills/prototyping-experimental-planning/SKILL.md) | Match prototype fidelity and experimental design to a decision in Phases 1–5. | Prototype purpose, controlled test plan, measurements, and interpretation limits. |
 | [Production ramp-up](skills/production-ramp-up/SKILL.md) | Evaluate early output from the intended production system in Phase 5. | Unit accounting, quality and flow evidence, corrective work, and next ramp decision. |
 
@@ -45,7 +53,7 @@ The [Skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20+.
 
 For **Claude chat**, Install help retains a skill ZIP download. Upload it under [Customize → Skills](https://claude.ai/customize/skills), then enable it. The ZIP includes the complete skill folder and MIT license. See [Claude's upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
-The skills follow the [Agent Skills format](https://agentskills.io/specification). Each directory under `skills/` contains a `SKILL.md` entry point, an output template in `assets/`, and a worked example in `references/`. The skill content is platform neutral; each host supplies its own installation, presentation, and invocation settings. No engineering solver, API key, or proprietary application is required for the starter workflows.
+The skills follow the [Agent Skills format](https://agentskills.io/specification). Each directory under `skills/` contains a `SKILL.md` entry point, an output template in `assets/`, and a worked example in `references/`. The skill content is platform neutral; each host supplies its own installation, presentation, and invocation settings. No engineering solver, API key, or proprietary application is required for the implemented workflows.
 
 For a first inspection, open a skill's `SKILL.md` and follow its instructions in your agent environment. For an environment that discovers skills from a local skills directory, copy the **complete skill directory**, including its `assets/` and `references/`, to that location. Discovery and invocation syntax depend on the host. The method skills do not require their siblings to be installed.
 

@@ -6,6 +6,14 @@ All times, prices, quantities, and design details are synthetic. The revised des
 
 A cooler lid assembly uses 12 small fasteners. Five observed baseline assemblies took 176, 182, 180, 179, and 183 seconds, an average of 180 seconds. A proposed arrangement uses four captive fasteners. The team estimates 140 seconds per assembly and a recurring parts saving of $0.12 per unit, but has not measured the revised operation. A new fixture is estimated at $260. The illustrative labor rate is $36 per hour.
 
+## Representative operation map
+
+| Baseline operation | Function / interface | Observed difficulty | Proposed change | Unresolved consequence |
+|---|---|---|---|---|
+| Pick and orient 12 loose fasteners | Retain lid and distribute clamp load | Repeated handling | Four captive fasteners | Captive hardware geometry and replacement |
+| Start and tighten around lid | Compress the seal around its perimeter | Tool access and 12 repeated joints | Four fastening locations | Seal compression and local lid deflection |
+| Inspect seating and seal | Verify closure interface | Inspection basis not supplied | Revised inspection needed | Functional leakage criterion still required |
+
 ## Comparative model
 
 Predicted labor saving per unit:
@@ -22,6 +30,8 @@ Break-even quantity = $260 / $0.52 = 500 units
 ```
 
 At 100 units, the proposal costs $208 more under this model. At 1,000 units, it saves $260. These are conditional cost comparisons, not a production forecast or supplier quote. The simple model excludes other development, qualification, maintenance, scrap, and rework changes.
+
+The $36/hour input must also be classified. If it is a fully avoidable cost, the arithmetic estimates spend reduction. If the operator remains on shift, the 40 seconds may instead release capacity or reduce overtime; the same multiplication does not prove a cash saving.
 
 ## Engineering tradeoff
 

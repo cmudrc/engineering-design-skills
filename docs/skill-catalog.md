@@ -23,7 +23,15 @@ The library uses Ulrich and Eppinger’s six product-development phases. Skills 
 | [Technical benchmarking](../skills/technical-benchmarking/SKILL.md) | 0, 1, 2, 4 |
 | [Morphological synthesis](../skills/morphological-synthesis/SKILL.md) | 1, 2 |
 | [Design optimization formulation](../skills/design-optimization-formulation/SKILL.md) | 1, 2, 3, 4 |
+| [Problem framing and reframing](../skills/problem-framing/SKILL.md) | 0, 1 |
+| [Stakeholder and needs analysis](../skills/stakeholder-needs-analysis/SKILL.md) | 0, 1, 4 |
+| [Requirements and specifications](../skills/requirements-specifications/SKILL.md) | 1, 2, 3, 4 |
+| [Functional modeling and decomposition](../skills/functional-modeling-decomposition/SKILL.md) | 1, 2 |
+| [Product architecture and interfaces](../skills/product-architecture-interfaces/SKILL.md) | 1, 2 |
+| [Concept evaluation and trade studies](../skills/concept-evaluation-trade-studies/SKILL.md) | 0, 1, 2, 3, 4 |
+| [Robust design and tolerance allocation](../skills/robust-design-tolerance-allocation/SKILL.md) | 1, 2, 3, 4, 5 |
 | [Prototyping and experimental planning](../skills/prototyping-experimental-planning/SKILL.md) | 1, 2, 3, 4, 5 |
+| [Failure modes and design risk analysis](../skills/failure-modes-design-risk/SKILL.md) | 1, 2, 3, 4, 5 |
 | [Design for manufacture and assembly](../skills/design-for-manufacture-assembly/SKILL.md) | 2, 3, 4, 5 |
 | [Product planning](../skills/product-planning/SKILL.md) | 0 |
 | [Production ramp-up](../skills/production-ramp-up/SKILL.md) | 5 |
@@ -32,21 +40,13 @@ The library uses Ulrich and Eppinger’s six product-development phases. Skills 
 
 | Skill | Phases | Implementation issue |
 |---|---|---|
-| Problem framing and reframing | 0, 1 | [#1](https://github.com/cmudrc/engineering-design-skills/issues/1) |
-| Stakeholder and needs analysis | 0, 1, 4 | [#2](https://github.com/cmudrc/engineering-design-skills/issues/2) |
 | Product teardown and reverse engineering | 0, 1, 2 | [#3](https://github.com/cmudrc/engineering-design-skills/issues/3) |
-| Requirements and specifications | 1, 2, 3, 4 | [#4](https://github.com/cmudrc/engineering-design-skills/issues/4) |
 | Quality function deployment | 1, 2 | [#5](https://github.com/cmudrc/engineering-design-skills/issues/5) |
-| Functional modeling and decomposition | 1, 2 | [#6](https://github.com/cmudrc/engineering-design-skills/issues/6) |
-| Product architecture and interfaces | 1, 2 | [#7](https://github.com/cmudrc/engineering-design-skills/issues/7) |
 | Design by analogy | 0, 1, 2 | [#8](https://github.com/cmudrc/engineering-design-skills/issues/8) |
 | TRIZ and contradiction resolution | 1, 2, 3, 4 | [#9](https://github.com/cmudrc/engineering-design-skills/issues/9) |
 | Heuristic concept generation | 1, 2, 3 | [#10](https://github.com/cmudrc/engineering-design-skills/issues/10) |
 | Concept screening | 1, 2 | [#11](https://github.com/cmudrc/engineering-design-skills/issues/11) |
-| Concept evaluation and trade studies | 0, 1, 2, 3, 4 | [#12](https://github.com/cmudrc/engineering-design-skills/issues/12) |
 | Design optimization and exploration | 1, 2, 3, 4 | [#13](https://github.com/cmudrc/engineering-design-skills/issues/13) |
-| Robust design and tolerance allocation | 1, 2, 3, 4, 5 | [#14](https://github.com/cmudrc/engineering-design-skills/issues/14) |
-| Failure modes and design risk analysis | 1, 2, 3, 4, 5 | [#16](https://github.com/cmudrc/engineering-design-skills/issues/16) |
 | Cost and value engineering | 0, 1, 2, 3, 4, 5 | [#18](https://github.com/cmudrc/engineering-design-skills/issues/18) |
 | Sustainable and life-cycle design | 0, 1, 2, 3, 4, 5 | [#19](https://github.com/cmudrc/engineering-design-skills/issues/19) |
 | C–K design exploration | 0, 1, 2 | [#20](https://github.com/cmudrc/engineering-design-skills/issues/20) |

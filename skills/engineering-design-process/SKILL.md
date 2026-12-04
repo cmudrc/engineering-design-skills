@@ -39,7 +39,7 @@ Select a method because of the decision and artifact it supports. The same skill
 - **Phase 4:** prototyping and experiments, benchmarking, failure analysis, robust design, and model revision support product testing and refinement.
 - **Phase 5:** production ramp-up, DFMA, quality and failure investigations, variation assessment, and early-production evaluation support production readiness.
 
-Available method skills are `product-planning`, `technical-benchmarking`, `morphological-synthesis`, `design-optimization-formulation`, `design-for-manufacture-assembly`, `prototyping-experimental-planning`, and `production-ramp-up`. Other methods listed above remain planned. Use an available method skill when present; otherwise explain the method directly or recommend it as the next activity without claiming to invoke a missing capability. This process skill is independently usable.
+Route by method family rather than assuming which sibling skills are installed: framing and planning establish the mission; stakeholder and benchmarking work establish evidence; requirements and functional models describe what the system must achieve; synthesis generates alternatives; architecture allocates functions and interfaces; trade studies and optimization support choices; robust-design, risk, DFMA, and experiments refine and test them; ramp-up evaluates the intended production system. Use a specialized method skill when the host makes one available. Otherwise explain the method directly or recommend it as the next activity without claiming to invoke a missing capability. This process skill is independently usable.
 
 ## Run a bounded iteration and review the handoff
 

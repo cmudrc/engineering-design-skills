@@ -97,7 +97,7 @@
         0,
         1
       ],
-      "status": "planned",
+      "status": "draft",
       "issue": 1
     },
     {
@@ -108,7 +108,7 @@
         1,
         4
       ],
-      "status": "planned",
+      "status": "draft",
       "issue": 2
     },
     {
@@ -131,7 +131,7 @@
         3,
         4
       ],
-      "status": "planned",
+      "status": "draft",
       "issue": 4
     },
     {
@@ -151,7 +151,7 @@
         1,
         2
       ],
-      "status": "planned",
+      "status": "draft",
       "issue": 6
     },
     {
@@ -161,7 +161,7 @@
         1,
         2
       ],
-      "status": "planned",
+      "status": "draft",
       "issue": 7
     },
     {
@@ -218,7 +218,7 @@
         3,
         4
       ],
-      "status": "planned",
+      "status": "draft",
       "issue": 12
     },
     {
@@ -243,7 +243,7 @@
         4,
         5
       ],
-      "status": "planned",
+      "status": "draft",
       "issue": 14
     },
     {
@@ -269,7 +269,7 @@
         4,
         5
       ],
-      "status": "planned",
+      "status": "draft",
       "issue": 16
     },
     {

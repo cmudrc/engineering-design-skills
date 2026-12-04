@@ -1,10 +1,18 @@
 # Design record
 
+## Artifact control
+
+- Product / system and workstream:
+- Artifact owner, decision owner, and current revision:
+- Record status and date: observed / supplied / proposed / calculated / established
+- Evidence sources and unresolved provenance gaps:
+
 ## Phase and development state
 
 - Current phase(s) from 0–5, by workstream when needed:
 - Evidence supporting that phase assessment:
-- Expected phase output and unresolved handoff questions:
+- Expected phase output, handoff evidence, and unresolved risks:
+- Authority and criteria for the next phase or workstream decision:
 
 ## Brief and current decision
 

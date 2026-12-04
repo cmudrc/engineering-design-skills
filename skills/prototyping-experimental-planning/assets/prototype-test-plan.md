@@ -30,6 +30,12 @@
 - Preparation, calibration / reference checks, and sensor locations:
 - Failed-run and missing-data treatment:
 - Predefined interpretation or acceptance criteria:
+- Hazards, controls, stop / abort conditions, and specimen disposition:
+
+## Interpretation map
+
+| Result pattern | Supported interpretation | Decision / next action | What remains unresolved |
+|---|---|---|---|
 
 ## Execution and analysis
 

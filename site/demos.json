@@ -186,5 +186,189 @@
         "assistant": "That is my recommendation. Define the run by what it needs to demonstrate, then use its quality and flow evidence to choose the next step. The owner still makes the production decision.\n\nIf the bracket problem requires a design change, revisit the relevant detail-design work and track the new revision. Production ramp-up can expose earlier design decisions that need refinement."
       }
     ]
+  },
+  {
+    "slug": "problem-framing",
+    "title": "Problem framing and reframing",
+    "short": "Turn a proposed fix into alternative, testable problem frames.",
+    "turns": [
+      {
+        "user": "We keep getting complaints about the cart wheels. Can you help us figure out what to redesign?",
+        "assistant": "I can help frame the problem before we commit to a wheel change. “The wheels are wrong” mixes an observed symptom with a proposed solution.\n\n**What actually happens when people use the cart, and where?**"
+      },
+      {
+        "user": "It catches on the curb, takes a lot of effort to get moving, and barely fits through one doorway.",
+        "assistant": "Those observations support three different outcome-level frames:\n\n1. **Obstacle frame:** move the loaded cart over the relevant threshold without an unsafe maneuver.\n2. **Effort frame:** limit starting and sustained push force over the route.\n3. **Access frame:** pass through the constrained doorway with clearance.\n\nA larger wheel may help the first frame while worsening the third. What constraints are actually fixed: doorway width, payload, operator count, or power source?"
+      },
+      {
+        "user": "The opening is 760 mm. One person moves up to 80 kg, and we don’t want a powered cart.",
+        "assistant": "I’ll retain those as **supplied constraints**, while the acceptable force and threshold geometry remain unknown.\n\nA useful working frame is:\n\n> Enable one person to move an 80 kg payload through a 760 mm opening and over the route’s thresholds with acceptable effort, without powered propulsion.\n\nAn alternative boundary is the delivery system rather than the cart: change the route, threshold, load size, or transfer method. That frame opens a different design space."
+      },
+      {
+        "user": "So should we use larger wheels or not?",
+        "assistant": "Larger wheels remain one candidate, not the conclusion. We first need the narrowest cart envelope, actual threshold height and shape, current wheel geometry, and measured or defensibly estimated push forces.\n\n**Next decision:** choose whether the cart alone is the design boundary. **Next evidence:** measure the route and baseline effort. Then we can compare wheel, caster, frame, load-distribution, and route interventions against the same frame."
+      }
+    ]
+  },
+  {
+    "slug": "stakeholder-needs-analysis",
+    "title": "Stakeholder and needs analysis",
+    "short": "Convert real stakeholder evidence into traceable, solution-neutral needs.",
+    "turns": [
+      {
+        "user": "We need to make this lifting aid easier for everyone who deals with it.",
+        "assistant": "I’ll separate what people have actually reported from needs we still need to investigate. **What evidence do you have from operators, maintainers, purchasers, or people affected by the lift?**"
+      },
+      {
+        "user": "Operators say the handle gets slippery. Maintenance says the chain is hard to reach. Purchasing keeps asking about cost, and the supervisor says jobs take too long.",
+        "assistant": "That gives four evidence-linked perspectives, but not yet their priorities or causes. I would translate them without prescribing solutions:\n\n| Stakeholder | Evidence supplied | Provisional need |\n|---|---|---|\n| Operator | “Handle gets slippery” | Maintain control during the operating task |\n| Maintainer | Chain is hard to reach | Access service items with reasonable effort |\n| Purchasing | Repeated cost questions | Meet an agreed acquisition or life-cycle cost basis |\n| Supervisor | Jobs take too long | Complete the lifting workflow within an acceptable time |\n\nWhat operating conditions and user groups are missing?"
+      },
+      {
+        "user": "It is used outdoors in rain, across three shifts, usually with gloves. We haven’t interviewed anyone; those are just notes people sent us.",
+        "assistant": "I’ll label the notes as **supplied reports**, not interviews or measured performance. Rain, gloves, and shift variation become use-scenario conditions. Missing perspectives include people loading the aid, anyone near the lifted load, trainers, and different operator sizes or abilities.\n\nThe next elicitation should observe a complete wet-weather task and ask operators to identify loss-of-control moments, while maintenance demonstrates access and service steps."
+      },
+      {
+        "user": "Can we write that users want a rubber grip?",
+        "assistant": "Not as a need. “Rubber grip” is a solution hypothesis. The traceable need is closer to **the operator maintains control with wet, gloved hands**.\n\nA rubber grip, texture, guard, geometry change, or different actuation arrangement can be evaluated later. We should retain who supplied each statement and avoid inventing importance ratings until stakeholders provide them."
+      }
+    ]
+  },
+  {
+    "slug": "requirements-specifications",
+    "title": "Requirements and specifications",
+    "short": "Turn accepted needs into measurable, traceable, verifiable requirements.",
+    "turns": [
+      {
+        "user": "Can you turn what we’ve learned about the cooler into specs?",
+        "assistant": "Yes, but I’ll keep proposed targets separate from established requirements. **Which conditions and numbers have actually been accepted, and which are still preferences?**"
+      },
+      {
+        "user": "Five liters, six hours in a 30-degree room, starting at 4 degrees and ending no warmer than 10. One person should carry it. We’d like it under 1.5 kg, and ideally no batteries.",
+        "assistant": "Here is the first pass:\n\n| ID | Statement | Metric / protocol | Status | Verification |\n|---|---|---|---|---|\n| R1 | Hold the intended payload | Usable volume ≥ 5 L | Supplied requirement | Dimensional or fill check |\n| R2 | Limit warming | Payload ≤ 10 °C after 6 h; 5 L at 4 °C initially, 30 °C ambient, closed-lid protocol | Proposed requirement; confirm protocol details | Controlled thermal test |\n| P1 | Be carried by one person | Carry task and acceptable force not yet defined | Unresolved need | Task test after criteria are set |\n| T1 | Limit empty mass | ≤ 1.5 kg | Preference, not yet required | Calibrated mass measurement |\n| P2 | Avoid batteries | Passive operation preferred | Preference; confirm whether hard constraint | Design inspection |\n\n“Easy to carry” is not yet verifiable, and the 1.5 kg value needs a rationale."
+      },
+      {
+        "user": "Just make all of those requirements so the engineers have something firm.",
+        "assistant": "That would hide decisions that have not been made. I can issue a controlled draft with **R1 established from the brief**, **R2 proposed pending protocol approval**, and the other items marked for target development.\n\nWe also need closure, opening frequency, coolant inclusion in mass, leakage, cleanability, route, and user task conditions. Each target should name its owner and source."
+      },
+      {
+        "user": "What should happen next?",
+        "assistant": "Approve the thermal protocol and observe the carry task. Benchmarking can inform feasible mass and thermal ranges, but a best observed value does not automatically become a requirement.\n\nAfter targets are accepted, allocate them to subsystems in Phase 2 and maintain change history when their meaning or verification method changes."
+      }
+    ]
+  },
+  {
+    "slug": "functional-modeling-decomposition",
+    "title": "Functional modeling and decomposition",
+    "short": "Describe required transformations and flows before choosing components.",
+    "turns": [
+      {
+        "user": "Can you map what this dispenser actually has to do before we pick parts?",
+        "assistant": "Yes. I’ll start with the system boundary and flows, then decompose behavior without turning parts into functions. **What enters and leaves the dispenser, and which operating modes matter?**"
+      },
+      {
+        "user": "A person fills it with a water-like liquid, carries it, dispenses a fixed dose, and cleans it. We pictured a hand lever.",
+        "assistant": "The hand lever is a concept unless it is fixed. A first black box is:\n\n- **Material in:** bulk liquid, cleaning fluid; **material out:** metered dose, drained cleaning fluid, possible waste.\n- **Energy in:** human effort; **energy out:** controlled fluid motion and losses.\n- **Signals:** user command, dose-complete feedback, fill state.\n\nModes are fill, store/carry, dispense, and clean. Is manual actuation fixed, or may the concept set change it?"
+      },
+      {
+        "user": "Manual is fixed. The lever isn’t.",
+        "assistant": "Then “accept human energy” is required, while lever actuation remains one solution principle. A provisional functional chain is:\n\n`receive liquid → contain liquid → accept human energy → meter dose → move liquid → deliver dose → indicate completion`\n\nSupporting functions include prevent unintended release, admit or manage replacement air, isolate contamination, enable cleaning flow, and drain residue. We should check mass conservation and transitions between carry, dispense, and clean modes."
+      },
+      {
+        "user": "Can you show me the parts now?",
+        "assistant": "The function model defines subproblems; it does not yet choose parts. Next, morphological synthesis can propose principles for metering, actuation, flow control, containment, feedback, and cleaning access.\n\nIf we jumped directly to a lever, valve, and bottle, we could miss venting, contamination control, or residual-fluid functions and mistake one architecture for the requirement."
+      }
+    ]
+  },
+  {
+    "slug": "product-architecture-interfaces",
+    "title": "Product architecture and interfaces",
+    "short": "Allocate functions to chunks and make subsystem dependencies explicit.",
+    "turns": [
+      {
+        "user": "We’re stuck between one integrated drive unit and separate modules for the cart.",
+        "assistant": "Let’s compare architectures through function allocation and interfaces, not module count alone. **What changes across variants, what must stay common, and what service or production needs drive the choice?**"
+      },
+      {
+        "user": "Indoor and outdoor versions need different motors and batteries. The frame should stay common. Service wants to swap the drive. Everything gets washed down.",
+        "assistant": "That creates change drivers around motor, energy storage, service replacement, and sealing. Candidate allocations are:\n\n- **Integrated drive:** motor, reduction, controller, and mount in one chunk. Fewer external interfaces, but a broader replacement unit.\n- **Modular drive:** motor/reduction, controller, and battery as separate chunks on a common frame interface. More replaceable variants, but more connectors, mounts, and sealing boundaries.\n\nWhat payload and electrical platform are fixed?"
+      },
+      {
+        "user": "Up to 120 kg. The 48 V battery family is predetermined. We don’t have geometry yet.",
+        "assistant": "I’ll record those as supplied constraints and keep geometry open. The interface register must cover structural loads and locating features, 48 V power and protection, control signals, thermal paths, environmental sealing, and service access. Each dependency is **required**, **proposed**, or **unresolved**; a clean-looking block diagram does not validate it.\n\nThe common frame also needs an envelope and load path that accommodate both drive variants."
+      },
+      {
+        "user": "Does that mean modular wins?",
+        "assistant": "It is favored if variant reuse and field replacement outweigh connector, sealing, integration, and inventory costs. That decision remains conditional.\n\nNext, quantify duty cycles and loads, define interface ownership and failure behavior, and test whether the common frame plus modules actually meets packaging and wash-down needs. Detail geometry and tolerances follow after the architecture and interfaces are credible."
+      }
+    ]
+  },
+  {
+    "slug": "concept-evaluation-trade-studies",
+    "title": "Concept evaluation and trade studies",
+    "short": "Compare viable alternatives without hiding evidence or preference sensitivity.",
+    "turns": [
+      {
+        "user": "We’ve got three lift ideas and everyone has a different favorite. Help us choose.",
+        "assistant": "I can structure the choice, but first we need eligibility, evidence, and whose preferences govern it. **What are the concepts, must-meet constraints, and data you already have?**"
+      },
+      {
+        "user": "A screw jack, a bottle jack, and a geared winch. All are meant to lift 200 kg by 300 mm manually and stay under $450. The screw prototype took about 45 seconds. The hydraulic catalog says 18. We calculated 28 for the winch.",
+        "assistant": "First I would check that each concept can meet the load, travel, hold, stability, and manual-operation constraints. The timing evidence is not equivalent:\n\n- screw: prototype observation, with protocol and repetition still needed;\n- hydraulic: supplier claim under unknown conditions;\n- winch: calculation whose model needs review.\n\nCost, safety controls, maintenance, positioning, and cycle life are also incomplete. What priorities have decision owners actually expressed?"
+      },
+      {
+        "user": "They say safety and maintenance matter more than speed, but nobody agreed on weights.",
+        "assistant": "Then I will not invent weights. We can build a traceable comparison with unaggregated evidence, define measurement or value scales, and examine several plausible preference scenarios. Correlated criteria such as “maintenance hours” and “maintenance cost” should not be counted twice without justification.\n\nA useful sensitivity question is: *Does any concept remain preferred across the defensible ranges of safety-control evidence, maintenance burden, and speed preference?*"
+      },
+      {
+        "user": "Which one wins right now?",
+        "assistant": "No unconditional winner is supported. The screw has the strongest direct timing evidence but remains incomplete; the other timing values are claims or calculations. Safety and maintenance, the stated priorities, lack comparable evidence.\n\n**Recommendation:** retain the eligible concepts, define the hold/failure-control criteria, obtain comparable cycle and maintenance evidence, and record the owner’s weights or decision rule. If a concept only wins under one narrow weighting choice, the trade study should say so."
+      }
+    ]
+  },
+  {
+    "slug": "robust-design-tolerance-allocation",
+    "title": "Robust design and tolerance allocation",
+    "short": "Reason about noise, variation, and tolerance without invented distributions.",
+    "turns": [
+      {
+        "user": "The assembly works on the bench, but clearance disappears on some builds and when it gets hot.",
+        "assistant": "I’ll separate nominal performance from variation. **What dimensions define the clearance, what do the tolerances mean, and what temperature range and materials apply?**"
+      },
+      {
+        "user": "Clearance is steel opening minus aluminum shaft. At 20 °C they’re 20.00 ± 0.15 mm and 19.75 ± 0.12 mm. Those are drawing limits. It can reach 80 °C. Use 12 and 23 micrometers per meter-kelvin for expansion.",
+        "assistant": "The nominal 20 °C clearance is 0.250 mm. At an 80 °C operating temperature, the 60 K rise adds about 0.0144 mm to the steel opening and 0.0273 mm to the aluminum shaft, so nominal clearance falls to about **0.237 mm**.\n\nUsing the supplied limits as guaranteed bounds, the hot worst-case clearance is approximately **−0.033 mm**, so interference is possible. This is a worst-case bound, not a yield prediction."
+      },
+      {
+        "user": "Our measurements look roughly normal, so can we just calculate the failure rate?",
+        "assistant": "Not yet. “Roughly normal” does not establish the distributions, process stability, truncation by inspection, or correlation between the two dimensions. Assuming independence could be especially wrong if shared tooling or temperature affects both.\n\nWe should retain the worst-case result, collect revision-linked process data, study correlations, and decide whether the requirement is guaranteed clearance or an allowed probability of interference."
+      },
+      {
+        "user": "What would you change?",
+        "assistant": "Options include shifting nominal clearance, tightening one or both limits, changing the material pairing or geometry, and controlling operating temperature. Allocation should consider sensitivity, process capability evidence, inspection, and cost.\n\nNext, set the minimum hot-clearance requirement and compare feasible tolerance allocations. Verify the chosen model against measured assemblies and thermal tests; do not describe statistical yield as a guaranteed bound."
+      }
+    ]
+  },
+  {
+    "slug": "failure-modes-design-risk",
+    "title": "Failure modes and design risk analysis",
+    "short": "Trace failure mechanisms, consequences, controls, and evidence-backed mitigations.",
+    "turns": [
+      {
+        "user": "Before we build the lifting mechanism, what are the ways it could go wrong?",
+        "assistant": "I’ll structure the analysis around functions, operating scenarios, and consequences. **What does it lift, how is the load held, who can be exposed, and what maintenance or misuse should we include?**"
+      },
+      {
+        "user": "A hand crank lifts 200 kg. A ratchet holds it. People sometimes reach under the platform, and maintenance adjusts the chain. It’s used indoors.",
+        "assistant": "Reaching under a suspended load makes unintended descent a severe scenario that deserves attention even before occurrence data exist. Initial rows include:\n\n| Function / scenario | Failure mode | Possible mechanism | Effect | Evidence status |\n|---|---|---|---|---|\n| Hold load | Ratchet fails to retain | incomplete engagement, wear, fracture, contamination | platform descends | mechanisms are hypotheses |\n| Transmit load | Chain path loses capacity | overload, wear, misassembly, connection failure | loss of support | capacity evidence needed |\n| Operate / service | Hand enters moving or stored-energy region | access and unexpected motion | pinch or crush injury | exposure reported |\n\nWhat controls and evidence already exist?"
+      },
+      {
+        "user": "The vendor says the chain is rated. The prototype held twice. There isn’t a guard yet.",
+        "assistant": "Those facts do not establish the complete load path, fatigue life, ratchet reliability, or safe access. We need the chain rating basis and conditions, attachment and sprocket limits, load factors, inspection criteria, and evidence for the holding mechanism. Two holds are observations, not a reliability estimate.\n\nPotential responses include preventing access under load, an independent load-holding feature, controlled maintenance isolation, guarding, and tests tied to defined failure mechanisms."
+      },
+      {
+        "user": "Can you give everything an RPN so we know what to fix first?",
+        "assistant": "Not defensibly without rating definitions and occurrence/detection evidence. A bare product of invented ordinal scores would create false precision and can bury a severe consequence.\n\nPrioritize the uncontrolled load-drop and exposure scenarios now because of consequence and missing controls; record occurrence as unknown. Assign each mitigation an owner, verification method, and closure evidence. Keep the item open until the design revision and test or inspection actually demonstrate the control."
+      }
+    ]
   }
 ]

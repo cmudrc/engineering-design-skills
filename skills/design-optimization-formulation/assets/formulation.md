@@ -37,6 +37,16 @@ Write objectives, constraints, state equations, variable domains, and scales tog
 | Trial design / check | Objective values | Constraint residuals | Interpretation / remaining gap |
 |---|---|---|---|
 
+## Model verification plan
+
+| Check | Expected result | Evidence / reference | Result and disposition |
+|---|---|---|---|
+| Dimensions and units | | | |
+| Reproduce a known baseline | | | |
+| Limiting or special case | | | |
+| Sensitivity / monotonicity | | | |
+| Failed or out-of-domain evaluation | | | |
+
 ## Handoff
 
 - Assumptions and missing relationships:

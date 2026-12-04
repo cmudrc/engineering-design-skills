@@ -13,6 +13,11 @@ Assign stable option IDs so combinations can be traced.
 | Function ID and description | Principle A | Principle B | Principle C |
 |---|---|---|---|
 
+## Function coverage review
+
+| Operating mode / scenario | Required functions represented | Missing or provisional functions | Consequence |
+|---|---|---|---|
+
 ## Compatibility assessment
 
 | Option IDs / context | Compatible, conflicting, or unresolved | Engineering reason / evidence | Required change or check |
@@ -20,8 +25,8 @@ Assign stable option IDs so combinations can be traced.
 
 ## Concept descriptions
 
-| Concept ID | Selected option IDs | Operation and interfaces | Distinctive tradeoffs | Open feasibility questions |
-|---|---|---|---|---|
+| Concept ID | Selected option IDs | Functions covered / omitted | Operation and interfaces | Distinctive tradeoffs | Open feasibility questions |
+|---|---|---|---|---|---|
 
 ## Exploration and next step
 
