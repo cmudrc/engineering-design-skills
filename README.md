@@ -4,7 +4,7 @@ An open library of agent skills for engineering design, maintained by the [Desig
 
 Engineering design involves choosing what problem to solve, generating alternatives, comparing evidence, and deciding what to learn next. This library packages those methods as reusable instructions with explicit inputs, engineering artifacts, and quality checks.
 
-**Status: draft library.** Sixteen skills cover phases 0–5 of Ulrich and Eppinger’s product-development process. The remaining methods are tracked as GitHub issues. The drafts include worked examples and structural checks; their effects on agent performance have not been evaluated.
+**Status: draft library.** Sixteen implemented skills cover phases 0–5 of Ulrich and Eppinger’s product-development process. The remaining methods are tracked as GitHub issues. The drafts include worked examples and structural checks; their effects on agent performance have not been evaluated.
 
 **[Explore the demos on GitHub Pages](https://cmudrc.github.io/engineering-design-skills/)**. Each skill shows its complete example conversation in a scrollable chat window alongside the current instructions, output template, and worked example.
 
